@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorteo Clover</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    
+    @font-face {
+      font-family: 'A4SPEED';
+      src: url('https://cdn.shopify.com/s/files/1/0665/5934/4879/files/A4SPEED-Bold.ttf?v=1738703586') format('truetype');
+      font-weight: bold;
+      font-style: normal;
+    }
+
+    :root {
+      --accent: #ffffff;
+      --background: #0d0d0d;
+      --panel: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #dcdcdc;
+      --highlight: #e0e0e0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, var(--panel), var(--background));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .texto-personalizado {
+      font-family: 'A4SPEED', sans-serif;
+    }
+
+    h1 {
+      color: var(--accent);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--highlight);
+      margin-bottom: 20px;
+    }
+
+    .random-display {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--highlight);
+      transition: all 0.2s ease-in-out;
+      margin: 20px 0;
+    }
+
+    .participants {
+      width: 90%;
+      max-width: 700px;
+      background: var(--panel);
+      border-radius: 16px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+      overflow-y: auto;
+      max-height: 400px;
+      border: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .participant {
+      display: inline-block;
+      background: #141414;
+      color: var(--highlight);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 6px;
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .participant:hover {
+      background: #1f1f1f;
+      transform: scale(1.05);
+    }
+
+    .winner {
+      animation: glow 1s infinite alternate;
+      background: #ffffff !important;
+      color: #000 !important;
+      transform: scale(1.3);
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+      to { box-shadow: 0 0 25px rgba(255, 255, 255, 0.4); }
+    }
+
+    button {
+      margin-top: 30px;
+      background: #ffffff;
+      color: #000;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .winner-display {
+      margin: 30px 0px;
+      font-size: 1.8rem;
+      color: var(--highlight);
+      font-weight: bold;
+      min-height: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      h3 {
+        font-size: 1rem;
+      }
+
+      .random-display {
+        font-size: 2rem;
+      }
+
+      button {
+        width: 80%;
+        font-size: 1rem;
+      }
+
+      .participants {
+        width: 100%;
+        max-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="col">
+    <img
+      class="img-fluid"
+      src="https://cdn.shopify.com/s/files/1/0665/5934/4879/files/ISOTIPO_TRANSPARENTE_540p_3c3a0911-e575-4201-80da-6f79de9c1df2.gif?v=1721766763"
+      width="200"
+      height="200"
+      loading="lazy"
+    >
+  </div>
+  
+  <h1 class="texto-personalizado">SORTEO CLOVER</h1>
+  <h3 class="texto-personalizado">GUITARRA FIRMADA POR CALLE 24</h3>
+  
+  <button id="btnWinner" onclick="pickWinner()">Elegir Ganador</button>
+
+  <div id="randomDisplay" class="random-display"></div>
+  <div id="winnerDisplay" class="winner-display"></div>
+
+  <div class="participants" id="participants"></div>
+
+  <script>
+    const numbers = [
+      11934,11936,11937,11939,11940,11941,11942,11943,11944,11946,11947,11948,
+      11949,11950,11951,11952,11957,11958,11959,11960,11961,11962,11964,11965,
+      11966,11967,11968,11969,11970,11972,11974,11975,11976,11978,11980,11984,
+      11985,11986,11987,11988,11991,11992,11993,11994,11995,11996,11997,11998,
+      12000,12001,12002,12003,12004,12005,12006,12007,12011,12012,12013,12016,
+      12017,12018,12019,12020,12022,12025,12027,12028,12030,12032,12034,12035,
+      12037,12038,12039,12040,12041,12042,12043,12044,12045,12046,12047,12048,
+      12051,12052,12054,12055,12056,12058,12059,12060,12063,12064,12066,12068,
+      12069,12071,12072,12073,12075,12077,12080,12082,12083,12084,12085,12086,
+      12087,12089,12092,12096,12098,12101,12104,12108,12109,12110,12114,12117,
+      12118,12119,12120,12124,12125,12127,12128,12129,12130,12131,12133,12135,
+      12136,12139,12141,12142,12143,12144,12145,12146,12147,12148,12150,12151,
+      12153,12154,12155,12158,12162,12163,12164,12165,12168,12170,12171,12172,
+      12174,12178,12181,12182,12183,12184,12185,12186,12194,12195,12196,12197,
+      12198,12201,12203,12205,12206,12210,12212,12213,12215,12216,12218,12220,
+      12222,12223,12224,12225,12226,12229,12238,12241,12244,12247,12248,12249,
+      12250,12251,12253,12254,12255,12256,12258,12260,12261,12262,12264,12266,
+      12268,12269,12270,12271,12275,12276,12277,12279,12281,12286,12288,12289,
+      12290,12291,12294,12295,12297,12306,12307,12308,12312,12317,12319,12320,
+      12321,12322,12323,12324,12326,12329,12330,12336,12338,12342,12343,12344,
+      12347,12349,12350,12353,12354,12356,12358,12364,12365,12367,12369,12373,
+      12376,12380,12381,12382,12386,12389,12390,12391,12397,12399,12405,12412,
+      12418,12422,12423,12427,12428,12429,12430,12434,12436,12437,12442,12444,
+      12447,12450,12451,12453,12455,12456,12457,12458,12459,12462,12464,12466,
+      12467,12468,12470,12471,12474,12477,12478,12481,12486,12487,12489,12490,
+      12493,12496,12498,12506,12507,12509,12510,12511,12512,12515,12516,12517,
+      12526
+    ];
+
+    const container = document.getElementById('participants');
+    const winnerDisplay = document.getElementById('winnerDisplay');
+    const randomDisplay = document.getElementById('randomDisplay');
+    const button = document.getElementById('btnWinner');
+
+    numbers.forEach(num => {
+      const div = document.createElement('div');
+      div.classList.add('participant');
+      div.textContent = `#${num}`;
+      container.appendChild(div);
+    });
+
+    function pickWinner() {
+      button.style.display = "none"; // Oculta el botón al hacer clic
+      const participants = document.querySelectorAll('.participant');
+      participants.forEach(p => p.classList.remove('winner'));
+      winnerDisplay.textContent = '';
+      randomDisplay.textContent = '';
+
+      let interval;
+      let duration = 5000; // 5 segundos
+      const startTime = Date.now();
+
+      interval = setInterval(() => {
+        const randomNumber = numbers[Math.floor(Math.random() * numbers.length)];
+        randomDisplay.textContent = `#${randomNumber}`;
+      }, 70);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        const randomIndex = Math.floor(Math.random() * participants.length);
+        const winner = participants[randomIndex];
+        const winnerNumber = winner.textContent;
+
+        randomDisplay.textContent = `🎊 ${winnerNumber} 🎊`;
+        winner.classList.add('winner');
+        winner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        winnerDisplay.textContent = `🏆 El ganador es ${winnerNumber}`;
+      }, duration);
+    }
+  </script>
+</body>
+</html>
